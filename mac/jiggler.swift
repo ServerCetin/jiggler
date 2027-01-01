@@ -1,4 +1,4 @@
-// jiggler: keeps the Mac awake and the session "active" for Slack/Teams.
+// jiggler for macOS: nudges the mouse by 1 px when the user is idle and blocks sleep.
 // Only acts when the user is idle, so it never fights real mouse use.
 import Foundation
 import CoreGraphics

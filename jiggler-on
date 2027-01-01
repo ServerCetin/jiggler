@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start jiggler in the background (keeps the session active, prevents sleep).
+# Start jiggler in the background.
 ROOT=$(cd "$(dirname "$0")" && pwd)
 . "$ROOT/common.sh"
 

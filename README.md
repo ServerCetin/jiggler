@@ -1,9 +1,8 @@
 # jiggler
 
-Sen bilgisayardan uzaktayken fareyi 1 piksel oynatıp geri getirir. Ekran uyumaz, Slack ve Teams seni "uzakta" göstermez.
-Yalnız boşta kaldığında devreye girer, sen çalışırken fareye karışmaz. Terminalden açılır, arka planda çalışır.
+Bilgisayar boştayken fareyi 1 piksel oynatıp geri getiren küçük bir terminal aracı. macOS, Windows ve Linux'ta çalışır.
 
-*Keeps your computer awake and your session active by nudging the mouse 1 px while you are idle. macOS, Windows, Linux.*
+*A small terminal tool that moves the mouse 1 px and back while the computer is idle. macOS, Windows, Linux.*
 
 ## Kurulum ve kullanım
 
