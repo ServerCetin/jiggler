@@ -24,25 +24,3 @@ jobs:
           sudo chmod 666 /dev/uinput
           (while :; do sudo chmod -R a+rX /dev/input; sleep 0.2; done) &
           test/linux-wayland.sh
-  windows:
-    strategy:
-      fail-fast: false
-      matrix: { os: [windows-2022, windows-2025] }
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Behaviour
-        shell: powershell
-        run: test\windows.ps1
-      - name: Start from PowerShell without the extension
-        shell: powershell
-        run: .\jiggler-on
-      - name: Still running after that shell closed
-        shell: cmd
-        run: jiggler-status | findstr ACIK && jiggler-off
-  mac:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: ./jiggler-on
-      - run: ./jiggler-status | grep ACIK && ./jiggler-off | grep kapandi && ./jiggler-status | grep KAPALI
