@@ -1,0 +1,6 @@
+* text=auto
+*.cmd text eol=crlf
+*.sh text eol=lf
+jiggler-on text eol=lf
+jiggler-off text eol=lf
+jiggler-status text eol=lf

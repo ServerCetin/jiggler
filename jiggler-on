@@ -1,0 +1,29 @@
+#!/bin/sh
+# Start jiggler in the background (keeps the session active, prevents sleep).
+ROOT=$(cd "$(dirname "$0")" && pwd)
+. "$ROOT/common.sh"
+
+if pid=$(running_pid); then echo "jiggler zaten acik (PID $pid)"; exit 0; fi
+
+if [ "$OS" = mac ]; then
+  if [ ! -x "$STATE/jiggler-daemon" ] || [ "$ROOT/mac/jiggler.swift" -nt "$STATE/jiggler-daemon" ]; then
+    command -v swiftc >/dev/null || { echo "swiftc yok. Once calistir: xcode-select --install"; exit 1; }
+    echo "Ilk calistirma, derleniyor..."
+    swiftc -O "$ROOT/mac/jiggler.swift" -o "$STATE/jiggler-daemon" || exit 1
+  fi
+  if ! (daemon --check) >/dev/null; then
+    echo "UYARI: Bu terminal uygulamasinin Erisilebilirlik izni yok, mouse hareketi calismaz."
+    echo "  Ayarlar > Gizlilik ve Guvenlik > Erisilebilirlik'te terminalini ac,"
+    echo "  sonra terminali Cmd+Q ile kapatip yeniden ac."
+  fi
+else
+  command -v python3 >/dev/null || { echo "python3 gerekli"; exit 1; }
+  (daemon --check) || exit 1
+fi
+
+(trap '' HUP; daemon) >"$LOG" 2>&1 </dev/null &   # survives closing the terminal
+pid=$!
+echo "$pid" >"$PIDFILE"
+sleep 1
+if ! running_pid >/dev/null; then echo "jiggler baslamadi:"; cat "$LOG"; rm -f "$PIDFILE"; exit 1; fi
+echo "jiggler acik (PID $pid). Kapatmak icin: jiggler-off"
