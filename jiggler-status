@@ -1,4 +1,0 @@
-#!/bin/sh
-ROOT=$(cd "$(dirname "$0")" && pwd)
-. "$ROOT/common.sh"
-if pid=$(running_pid); then echo "jiggler ACIK (PID $pid)"; else echo "jiggler KAPALI"; fi

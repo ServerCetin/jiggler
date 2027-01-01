@@ -1,5 +1,0 @@
-#!/bin/sh
-ROOT=$(cd "$(dirname "$0")" && pwd)
-. "$ROOT/common.sh"
-if pid=$(running_pid); then kill "$pid" && echo "jiggler kapandi"; else echo "jiggler zaten kapali"; fi
-rm -f "$PIDFILE"
